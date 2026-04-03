@@ -1,0 +1,124 @@
+Got it. Based on your description, here’s a detailed **functional requirements document** for your task management web application. I’ve broken it down systematically so you can use it directly for development or hand it off to a dev team.
+
+---
+
+## **Functional Requirements for In-House Task Management Web Application**
+
+### **1. User Management**
+
+* **User Registration & Login**
+
+  * Users can register with organization email.
+  * Login using email and password.
+  * Password recovery/reset functionality.
+
+* **Roles & Permissions**
+
+  * **Member:** Can create, update, complete, and view their own tasks.
+  * **Group Head / Manager:** Can assign tasks to group members, monitor progress, and update status.
+  * **Organization Admin:** Can create global tasks, monitor all tasks across groups, and generate reports.
+
+* **Profile Management**
+
+  * Users can update their profile (name, photo, contact info).
+  * Users can see the groups they belong to.
+
+---
+
+### **2. Task Management**
+
+* **Task Creation**
+
+  * Users can create personal tasks.
+  * Group heads can assign tasks to members.
+  * Admin can create global organizational tasks.
+  * Tasks have attributes: title, description, due date, priority, status, assignee, tags/labels.
+
+* **Task Status**
+
+  * Status options: Pending, In Progress, Completed.
+  * Users can mark their tasks as completed.
+  * Group heads and admins can update statuses of assigned tasks.
+
+* **Task Visibility**
+
+  * Personal tasks visible only to the creator and assigned members.
+  * Group tasks visible to all members in the group.
+  * Global organizational tasks visible to all users.
+
+* **Task Tracking & Notifications**
+
+  * Users get notifications for new tasks, due tasks, and completed tasks.
+  * Reminder notifications for tasks nearing due dates.
+
+---
+
+### **3. Group Management**
+
+* Users can belong to one or multiple groups.
+* Group heads can manage group members (add/remove).
+* Group-level task overview for monitoring tasks per group.
+* Ability to filter tasks by group, status, or assignee.
+
+---
+
+### **4. Dashboard & Analytics**
+
+* **User Dashboard**
+
+  * Shows personal tasks (pending, in-progress, completed).
+  * Shows tasks assigned to the user by group heads.
+
+* **Group Dashboard**
+
+  * Group heads see all tasks within their group.
+  * Status summary (number of pending, in-progress, and completed tasks).
+
+* **Organization Dashboard**
+
+  * Admins see all tasks organization-wide.
+  * Overview of progress for global tasks.
+  * Ability to generate reports on task completion and productivity.
+
+---
+
+### **5. Collaboration & Communication**
+
+* Task comments: Users can comment on tasks for clarifications or updates.
+* Tagging: Mention other members in task comments.
+* Optional task attachments: Upload files related to tasks.
+
+---
+
+### **6. Security & Access Control**
+
+* Role-based access control (RBAC) ensures tasks and dashboards are visible only to authorized users.
+* Secure authentication and password encryption.
+* Audit trail: Track who created, updated, or completed tasks.
+
+---
+
+### **7. Optional Features (Nice-to-Have)**
+
+* Search and filter tasks by title, assignee, due date, or tags.
+* Calendar view for tasks.
+* Export tasks and reports as PDF or CSV.
+* Integration with email or Slack for notifications.
+* Mobile-friendly/responsive design.
+
+---
+
+💡 **Summary of Key Features by Role**
+
+| Feature | Member | Group Head | Admin |
+| ----------------------------- | ------ | ---------- | ----- |
+| Create personal tasks | ✅ | ✅ | ✅ |
+| Assign tasks | ❌ | ✅ | ✅ |
+| Mark tasks complete | ✅ | ✅ | ✅ |
+| View personal tasks | ✅ | ✅ | ✅ |
+| View group tasks | ✅ | ✅ | ✅ |
+| View all organizational tasks | ❌ | ✅ | ✅ |
+| Notifications | ✅ | ✅ | ✅ |
+| Analytics & Reports | ❌ | ✅ | ✅ |
+
+---

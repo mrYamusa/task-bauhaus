@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Outfit:wght@400;700;900&display=swap');
+
+:root {
+  --bh-red: #FF3E3E;
+  --bh-yellow: #FFD600;
+  --bh-blue: #0055FF;
+  --bg-dark: #000000;
+  --bg-surface: #0a0a0a;
+  --border: #1a1a1a;
+  --text-main: #ffffff;
+  --text-dim: #888888;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: var(--bg-dark);
+  border-right: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 0;
+}
+
+.main-content {
+  flex: 1;
+  background: var(--bg-dark);
+  padding: 3rem;
+  overflow-y: auto;
+}
+
+.glass-card {
+  background: #050505;
+  border: 2px solid var(--border);
+  padding: 1.5rem;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.glass-card:hover {
+  border-color: var(--text-main);
+}
+
+.btn-primary {
+  background: var(--bh-blue);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.2);
+}
+
+.input-field {
+  background: #000;
+  border: 2px solid var(--border);
+  padding: 0.75rem 1rem;
+  color: white;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--bh-blue);
+}
+
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.badge.pending { background: var(--bh-yellow); color: black; }
+.badge.progress { background: var(--bh-blue); color: white; }
+.badge.completed { background: white; color: black; }
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* BAUHAUS ACCENTS */
+.bh-stripe-red { height: 4px; background: var(--bh-red); width: 100%; position: absolute; top: 0; left: 0; }
+.bh-stripe-yellow { height: 4px; background: var(--bh-yellow); width: 100%; position: absolute; top: 0; left: 0; }
+.bh-stripe-blue { height: 4px; background: var(--bh-blue); width: 100%; position: absolute; top: 0; left: 0; }
