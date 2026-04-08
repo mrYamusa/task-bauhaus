@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"task-bauhaus/api"
 	"task-bauhaus/db"
 	"task-bauhaus/middleware"
@@ -80,6 +81,16 @@ func main() {
 		}
 	}
 
-	fmt.Println("Server starting on :8080")
-	r.Run(":8080")
+	// Serve frontend static files
+	r.Static("/assets", "./frontend/dist/assets")
+	r.NoRoute(func(c *gin.Context) {
+		c.File("./frontend/dist/index.html")
+	})
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	fmt.Printf("Server starting on :%s\n", port)
+	r.Run(":" + port)
 }

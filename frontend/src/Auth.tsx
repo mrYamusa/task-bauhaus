@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { api } from './api';
 
 const Auth = ({ onLogin }: { onLogin: () => void }) => {
   const [isLogin, setIsLogin] = useState(true);
@@ -16,11 +17,7 @@ const Auth = ({ onLogin }: { onLogin: () => void }) => {
     const body = isLogin ? { email, password } : { name, email, password };
 
     try {
-      const response = await fetch(`http://localhost:8080/api${endpoint}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
+      const response = await api.post(endpoint, body);
 
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'AUTH_FAILURE');

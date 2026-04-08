@@ -40,10 +40,7 @@ const Admin = () => {
   const deleteUser = async (id: number) => {
     if (!confirm("PERMANENT_DELETE: PROCEED?")) return;
     try {
-      const response = await fetch(`http://localhost:8080/api/admin/users/${id}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-      });
+      const response = await api.delete(`/admin/users/${id}`);
       if (response.ok) fetchData();
     } catch (err) {
       console.error(err);
